@@ -52,13 +52,18 @@ paths:
           - application/vnd.hmrc.1.0+json
       responses:
         "204":
-          description: Success - invitation has been accepted
+          description: Success - invitation has been accepted or was already accepted
           content: {}
         "404":
           description: Invitation not found for the given id
           content: {}
         "409":
-          description: Invitation has already been rejected or it has expired
+          description: "Invitation has already been rejected, has expired, has been\
+            \ cancelled or has partial authorisation"
+          content: {}
+        "403":
+          description: The invitation cannot be accepted in its current state or the
+            client is not authorised
           content: {}
         "400":
           description: ""
@@ -133,13 +138,18 @@ paths:
           - application/vnd.hmrc.1.0+json
       responses:
         "204":
-          description: Success - invitation has been rejected
+          description: Success - invitation has been rejected or was already rejected
           content: {}
         "404":
           description: Invitation not found for the given id
           content: {}
         "409":
-          description: Invitation has already been rejected or it has expired
+          description: "Invitation has already been accepted, has expired, has been\
+            \ cancelled or has partial authorisation"
+          content: {}
+        "403":
+          description: The invitation cannot be rejected in its current state or the
+            client is not authorised
           content: {}
         "400":
           description: ""
